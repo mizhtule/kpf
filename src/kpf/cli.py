@@ -12,7 +12,7 @@ def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="kpf")
     subparsers = parser.add_subparsers(dest="command", required=True)
     up_parser = subparsers.add_parser("up")
-    up_parser.add_argument("--config", default=None)
+    up_parser.add_argument("-f", "--config", default=None)
     return parser
 
 

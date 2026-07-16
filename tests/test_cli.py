@@ -154,6 +154,19 @@ def test_run_with_no_config_flag_resolves_via_cwd_kpf_json(tmp_path, capsys) -> 
     assert launcher.started_aliases == ["postgres"]
 
 
+def test_run_accepts_short_f_flag_as_alias_for_config(tmp_path, capsys) -> None:
+    config_path = write_config(tmp_path, [postgres_entry()])
+    launcher = ScriptedLauncher({"postgres": [[LaunchStatus.LISTENING]]})
+    sleep = make_sleep_that_interrupts_after(1)
+
+    exit_code = cli.run(
+        ["up", "-f", str(config_path)], launcher=launcher, sleep=sleep, tick_interval=0.0
+    )
+
+    assert exit_code == 0
+    assert launcher.started_aliases == ["postgres"]
+
+
 def test_run_config_flag_overrides_cwd_kpf_json(tmp_path, capsys) -> None:
     cwd = tmp_path / "project"
     cwd.mkdir()
