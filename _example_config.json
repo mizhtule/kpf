@@ -1,0 +1,22 @@
+[
+  {
+    "service": "common-shared-rw",
+    "namespace": "postgres",
+    "local_port": 5432,
+    "remote_port": 5432,
+    "context": "gke_onenexus-ndp-np_asia-east1_ndp-np-ctrl",
+    "workload_type": "service",
+    "protocol": "tcp",
+    "alias": "postgres"
+  },
+  {
+    "service": "spark-connect-mag-dev-server",
+    "namespace": "spark-mag-dev",
+    "local_port": 15002,
+    "remote_port": 15002,
+    "context": "gke_onenexus-ndp-np_asia-east1_ndp-np-data",
+    "workload_type": "service",
+    "protocol": "tcp",
+    "alias": "spark-connect"
+  }
+]
